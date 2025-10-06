@@ -1,7 +1,7 @@
 import { config } from "dotenv";
 config();
 export const PORT  = 10000;
-export const HOST = 'https://localhost:' + PORT;
+export const HOST = 'https:https://prueba-api-paypal.onrender.com/';
 export const PAYPAL_API_CLIENT = process.env.PAYPAL_API_CLIENT;
 export const PAYPAL_API_SECRET = process.env.PAYPAL_API_SECRET;
 
