@@ -8,7 +8,7 @@ export const createdOrder = async(req, res) => {
             {
                 amount: {
                 currency_code: "USD",
-                value: "100.00",
+                value: "1.00",
                 }
             }
         ],
@@ -39,18 +39,37 @@ export const createdOrder = async(req, res) => {
     return res.json(response.data)
 
 }
-export const capturedOrder = async(req, res) => {
-    const { token } = req.query
+export const capturedOrder = async (req, res) => {
+  const { token } = req.query;
 
-    const response = await axios.post(`${PAYPAL_API}/v2/checkout/orders/${token}/capture`, {}, {
+  try {
+    const response = await axios.post(
+      `${PAYPAL_API}/v2/checkout/orders/${token}/capture`,
+      {},
+      {
         auth: {
-            username: PAYPAL_API_CLIENT,
-            password: PAYPAL_API_SECRET
-        }
-    })
-    console.log(response.data)
-    return res.send('payed')
-}
+          username: PAYPAL_API_CLIENT,
+          password: PAYPAL_API_SECRET,
+        },
+      }
+    );
+
+    console.log("✅ CAPTURE SUCCESS:");
+    console.log(JSON.stringify(response.data, null, 2));
+
+    return res.send("payed");
+  } catch (error) {
+    console.error("❌ CAPTURE ERROR:");
+    if (error.response) {
+      console.error("Status:", error.response.status);
+      console.error("Data:", JSON.stringify(error.response.data, null, 2));
+    } else {
+      console.error(error.message);
+    }
+    return res.status(500).send("Error capturing order");
+  }
+};
+
 
 export const cancelOrder = (req, res) => res.redirect('/')
 
